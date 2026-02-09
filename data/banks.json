@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "last_updated": "2025-02",
+  "banks": [
+    {
+      "bank_id": "bca",
+      "bank_name": "Bank Central Asia",
+      "floating_rate_assumption": 9.5,
+      "reference_type": "SBDK",
+      "source_description": "Public SBDK publication - assumption",
+      "source_url": "https://www.bca.co.id/",
+      "last_updated": "2025-01",
+      "notes": "Assumption for simulation only"
+    },
+    {
+      "bank_id": "mandiri",
+      "bank_name": "Bank Mandiri",
+      "floating_rate_assumption": 9.75,
+      "reference_type": "SBDK",
+      "source_description": "Public SBDK publication - assumption",
+      "source_url": "https://www.bankmandiri.co.id/",
+      "last_updated": "2025-01",
+      "notes": "Assumption for simulation only"
+    },
+    {
+      "bank_id": "bni",
+      "bank_name": "Bank BNI",
+      "floating_rate_assumption": 9.25,
+      "reference_type": "SBDK",
+      "source_description": "Public SBDK publication - assumption",
+      "source_url": "https://www.bni.co.id/",
+      "last_updated": "2025-01",
+      "notes": "Assumption for simulation only"
+    }
+  ]
+}

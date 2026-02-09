@@ -1,0 +1,59 @@
+Metadata-Version: 2.4
+Name: kpr_tools
+Version: 0.1.0
+Summary: Personal Indonesian KPR (mortgage) simulator
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pandas>=2.0
+Requires-Dist: streamlit>=1.28
+Requires-Dist: reportlab>=4.0
+Requires-Dist: openpyxl>=3.1
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+
+# KPR Tools — Simulator KPR Pribadi
+
+Alat simulasi KPR (Kredit Pemilikan Rumah) untuk perencanaan pribadi. Bukan produk perbankan, tidak dimonetisasi.
+
+## Fitur
+
+- Perhitungan amortisasi bulanan (fixed → floating rate)
+- Pelunasan pokok tambahan (BOM pokok) di bulan tertentu
+- Export CSV, Excel, PDF
+- Snapshot imutabel untuk reproduksibilitas
+
+## Struktur Kolom Tabel Amortisasi
+
+| Kolom | Keterangan |
+|-------|------------|
+| Bulan | Bulan ke-1, ke-2, dst. |
+| Suku bunga (%) | Rate yang berlaku |
+| Bayar cicilan | Total = **bunga + pokok** |
+| Bunga | Jumlah bunga |
+| Pokok | Jumlah pokok (regular + extra) |
+| Sisa hutang pokok | Saldo tersisa |
+
+**Invariant:** `bayar_cicilan = bunga + pokok`
+
+## Strategi Pembulatan
+
+- Semua nilai uang: 2 desimal (ROUND_HALF_UP)
+- Rate: simpan nilai penuh; pembulatan hanya pada output
+
+## Instalasi
+
+```bash
+cd kpr_tools_project
+pip install -e .
+```
+
+## Menjalankan
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+## Disclaimer
+
+Suku bunga floating merupakan **asumsi** berdasarkan data SBDK publik. Suku bunga aktual bank dapat berbeda per nasabah dan waktu. Alat ini untuk simulasi dan perencanaan saja.
